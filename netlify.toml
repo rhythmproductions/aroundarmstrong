@@ -3,6 +3,7 @@
 
 [functions]
   directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/*"
@@ -16,22 +17,5 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-[[redirects]]
-  from = "/follow"
-  to = "https://www.facebook.com/aroundarmstrong"
-  status = 302
-
-[[redirects]]
-  from = "/card"
-  to = "https://www.facebook.com/aroundarmstrong"
-  status = 302
-
-[[redirects]]
-  from = "/board"
-  to = "https://www.facebook.com/aroundarmstrong"
-  status = 302
-
-[[redirects]]
-  from = "/chamber"
-  to = "https://www.facebook.com/aroundarmstrong"
-  status = 302
+# The QR short links (/follow, /card, /board, /chamber) are handled by netlify/functions/qr.mjs,
+# which counts the scan and then sends people to the Facebook Page.

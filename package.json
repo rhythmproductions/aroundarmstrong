@@ -1,0 +1,8 @@
+{
+  "name": "aroundarmstrong",
+  "private": true,
+  "description": "Around Armstrong website. No build step; this file only lists what the Netlify functions need.",
+  "dependencies": {
+    "@netlify/blobs": "11.1.7"
+  }
+}

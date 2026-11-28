@@ -235,5 +235,7 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .social__icon--x { --icon: url("/assets/icons/x.svg"); }
 .foot__line { margin: 0.25rem 0; }
 .foot__line--small { font-size: 0.9rem; opacity: 0.8; }
+.foot__admin { margin: 1.25rem 0 0; font-size: 0.7rem; opacity: 0.45; }
+.foot__admin a { text-decoration: none; }
 
 @media (max-width: 520px) { .hero__br { display: none; } }

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site metrics | Around Armstrong</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body { background: var(--paper); }
+    .adm-top { background: var(--green); color: var(--cream); padding: 1rem 0; }
+    .adm-top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .adm-top img { height: 40px; width: auto; display: block; }
+    .adm-top a { color: var(--cream); }
+    .adm-top h1 { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.3rem; margin: 0; letter-spacing: 0.02em; }
+    .adm-main { padding: 2rem 0 4rem; }
+    .adm-login { max-width: 22rem; margin: 3rem auto; display: grid; gap: 0.75rem; }
+    .adm-login label { font-weight: 700; }
+    .adm-login input { font: inherit; font-size: 1.4rem; letter-spacing: 0.3em; padding: 0.6em 0.8em; border: 2px solid var(--green); border-radius: 6px; width: 100%; }
+    .adm-login input:focus { outline: 3px solid var(--green-deep); outline-offset: 2px; }
+    .adm-err { color: #9B2C1F; font-weight: 700; margin: 0; min-height: 1.4em; }
+    .adm-btn { font: inherit; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.95rem; background: var(--green); color: var(--cream); border: 2px solid var(--green); border-radius: 6px; padding: 0.7em 1.2em; cursor: pointer; }
+    .adm-btn:hover { background: var(--green-deep); }
+    .adm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .adm-range { display: inline-flex; border: 2px solid var(--green); border-radius: 6px; overflow: hidden; }
+    .adm-range button { font: inherit; font-weight: 600; background: var(--paper); color: var(--green); border: 0; padding: 0.45em 0.9em; cursor: pointer; }
+    .adm-range button[aria-pressed="true"] { background: var(--green); color: var(--cream); }
+    .adm-range button + button { border-left: 2px solid var(--green); }
+    .adm-link { font: inherit; background: none; border: 0; color: var(--green); text-decoration: underline; cursor: pointer; padding: 0.45em 0.5em; }
+    .adm-dates { color: var(--mute); margin-left: auto; }
+    .adm-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 2rem; }
+    .adm-tile { background: var(--cream); border-radius: 8px; padding: 1rem; }
+    .adm-tile .n { font-family: "Anton", sans-serif; font-size: 2.2rem; line-height: 1; color: var(--ink); }
+    .adm-tile .l { margin-top: 0.4rem; font-weight: 600; }
+    .adm-tile .h { margin-top: 0.15rem; font-size: 0.9rem; color: var(--mute); }
+    .adm-card { border: 1px solid #E3DCC6; border-radius: 8px; padding: 1rem 1.1rem; }
+    .adm-card h2 { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.2rem; margin: 0 0 0.75rem; letter-spacing: 0.02em; }
+    .adm-chart { position: relative; }
+    .adm-chart svg { display: block; max-width: 100%; height: auto; }
+    .adm-tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 0.9rem; padding: 0.35em 0.6em; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -110%); }
+    .adm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .adm-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+    .adm-table td { padding: 0.35rem 0; border-bottom: 1px solid #EEE8D6; vertical-align: top; }
+    .adm-table td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; padding-left: 1rem; white-space: nowrap; }
+    .adm-empty { color: var(--mute); margin: 0; }
+    .adm-note { color: var(--mute); font-size: 0.92rem; margin-top: 2rem; max-width: 65ch; }
+    details.adm-days summary { cursor: pointer; color: var(--green); margin-top: 0.75rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header class="adm-top">
+  <div class="wrap">
+    <a href="/" aria-label="Back to Around Armstrong"><img src="/assets/lockup-cream.png" alt="Around Armstrong" width="1727" height="600"></a>
+    <h1>Site metrics</h1>
+  </div>
+</header>
+
+<main class="adm-main">
+  <div class="wrap">
+
+    <form class="adm-login" id="login" autocomplete="off">
+      <label for="code">Passcode</label>
+      <input id="code" type="password" inputmode="numeric" autocomplete="off" required>
+      <p class="adm-err" id="login-err" role="alert"></p>
+      <button class="adm-btn" type="submit">Open</button>
+    </form>
+
+    <section id="dash" hidden aria-live="polite">
+      <div class="adm-bar">
+        <div class="adm-range" role="group" aria-label="Date range">
+          <button type="button" data-days="7" aria-pressed="false">7 days</button>
+          <button type="button" data-days="30" aria-pressed="true">30 days</button>
+          <button type="button" data-days="90" aria-pressed="false">90 days</button>
+        </div>
+        <button class="adm-link" type="button" id="refresh">Refresh</button>
+        <button class="adm-link" type="button" id="logout">Log out</button>
+        <span class="adm-dates" id="dates"></span>
+      </div>
+
+      <p class="adm-err" id="dash-err" role="alert"></p>
+
+      <div class="adm-tiles" id="tiles"></div>
+
+      <div class="adm-card">
+        <h2>Page views per day</h2>
+        <div class="adm-chart" id="chart"></div>
+        <details class="adm-days">
+          <summary>Show as a table</summary>
+          <table class="adm-table" id="day-table"></table>
+        </details>
+      </div>
+
+      <div class="adm-grid">
+        <div class="adm-card"><h2>Where visitors came from</h2><div id="t-sources"></div></div>
+        <div class="adm-card"><h2>QR code scans</h2><div id="t-qr"></div></div>
+        <div class="adm-card"><h2>Button and link clicks</h2><div id="t-clicks"></div></div>
+        <div class="adm-card"><h2>Forms sent</h2><div id="t-forms"></div></div>
+        <div class="adm-card"><h2>Phone or computer</h2><div id="t-devices"></div></div>
+        <div class="adm-card"><h2>Pages</h2><div id="t-pages"></div></div>
+      </div>
+
+      <p class="adm-note">Counting started November 28, 2026. A visitor is one browser, so the same person on a phone and a computer counts twice. No names, IP addresses or cookies are stored. Clicks inside the Facebook video player aren't counted; those views show up in Facebook's own numbers. This browser stops counting itself once you've opened this page.</p>
+    </section>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  var KEY = "aa_admin_code";
+  var days = 30;
+  var loaded = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return Number(n || 0).toLocaleString("en-CA"); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+
+  var CLICK_NAMES = {
+    "top-facebook": "Follow on Facebook, top button",
+    "video-facebook": "Follow on Facebook, under the video",
+    "footer-facebook": "Facebook icon, footer",
+    "footer-youtube": "YouTube icon, footer",
+    "footer-instagram": "Instagram icon, footer",
+    "footer-tiktok": "TikTok icon, footer",
+    "footer-x": "X icon, footer",
+    "footer-yourcountrynews": "Your Country News link",
+    "footer-rhythm": "Rhythm Productions link",
+    "footer-email": "Email link, footer",
+    "about-chamber": "Chamber of Commerce link",
+    "tips-email": "Email link, form section",
+    "get-on-the-show-email": "Email link, How to get on the show"
+  };
+  var QR_NAMES = { follow: "/follow", card: "/card (business card)", board: "/board (bulletin board)", chamber: "/chamber" };
+
+  function getCode() { try { return sessionStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
+  function setCode(c) { try { c ? sessionStorage.setItem(KEY, c) : sessionStorage.removeItem(KEY); } catch (e) {} }
+  function markAdmin() { try { localStorage.setItem("aa_admin", "1"); } catch (e) {} }
+
+  async function load(code) {
+    var res = await fetch("/api/stats", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code, days: days }) });
+    var data = await res.json().catch(function () { return { error: "Couldn't read the reply." }; });
+    if (!res.ok) { var e = new Error(data.error || "Something went wrong."); e.status = res.status; throw e; }
+    return data;
+  }
+
+  function table(entries, names, empty) {
+    entries = Object.entries(entries || {}).sort(function (a, b) { return b[1] - a[1]; });
+    if (!entries.length) return '<p class="adm-empty">' + esc(empty || "Nothing yet.") + "</p>";
+    return '<table class="adm-table"><tbody>' + entries.map(function (e) {
+      var label = (names && names[e[0]]) || e[0];
+      return "<tr><td>" + esc(label) + '</td><td class="n">' + fmt(e[1]) + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  }
+
+  function sumWhere(obj, test) {
+    var n = 0; Object.keys(obj || {}).forEach(function (k) { if (test(k)) n += obj[k]; }); return n;
+  }
+
+  function shortDay(d) {
+    var dt = new Date(d + "T12:00:00");
+    return dt.toLocaleDateString("en-CA", { month: "short", day: "numeric" });
+  }
+  function longDay(d) {
+    var dt = new Date(d + "T12:00:00");
+    return dt.toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" });
+  }
+
+  function chart(series) {
+    var box = $("chart");
+    var W = Math.max(280, Math.round(box.clientWidth || 600)), H = 220, padL = 40, padB = 26, padT = 10, padR = 6;
+    var max = Math.max(1, Math.max.apply(null, series.map(function (s) { return s.views; })));
+    var step = max <= 5 ? 1 : Math.pow(10, Math.floor(Math.log10(max)));
+    if (max / step > 5) step *= 2;
+    var top = Math.ceil(max / step) * step;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var slot = plotW / series.length, bw = Math.max(2, slot - 2);
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Page views per day">';
+    for (var g = 0; g <= top; g += step) {
+      var y = padT + plotH - (g / top) * plotH;
+      svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y + '" y2="' + y + '" stroke="#ECE6D3" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12" fill="#5B5B5B">' + fmt(g) + "</text>";
+    }
+    var labelEvery = Math.ceil(series.length / Math.max(2, Math.floor(plotW / 70)));
+    series.forEach(function (s, i) {
+      var h = (s.views / top) * plotH, x = padL + i * slot + 1, y = padT + plotH - h;
+      if (s.views > 0) {
+        var r = Math.min(4, bw / 2, h);
+        svg += '<path d="M' + x + "," + (padT + plotH) + "V" + (y + r) + "Q" + x + "," + y + " " + (x + r) + "," + y + "H" + (x + bw - r) + "Q" + (x + bw) + "," + y + " " + (x + bw) + "," + (y + r) + "V" + (padT + plotH) + 'Z" fill="#1F5F3A"/>';
+      }
+      svg += '<rect x="' + (padL + i * slot) + '" y="' + padT + '" width="' + slot + '" height="' + plotH + '" fill="transparent" data-i="' + i + '"/>';
+      var last = i === series.length - 1;
+      if (last || (i % labelEvery === 0 && series.length - 1 - i >= labelEvery * 0.7)) {
+        var lx = last ? (x + bw) : (i === 0 ? x : x + bw / 2), anchor = last ? "end" : (i === 0 ? "start" : "middle");
+        svg += '<text x="' + lx + '" y="' + (H - 6) + '" text-anchor="' + anchor + '" font-size="12" fill="#5B5B5B">' + esc(shortDay(s.day)) + "</text>";
+      }
+    });
+    svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + (padT + plotH) + '" y2="' + (padT + plotH) + '" stroke="#BDB49A" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>';
+    box.innerHTML = svg + '<div class="adm-tip" hidden></div>';
+    var tip = box.querySelector(".adm-tip");
+    box.querySelector("svg").addEventListener("mousemove", function (e) {
+      var t = e.target.getAttribute && e.target.getAttribute("data-i");
+      if (t === null || t === undefined) { tip.hidden = true; return; }
+      var s = series[+t], rect = box.getBoundingClientRect();
+      tip.textContent = longDay(s.day) + ": " + fmt(s.views) + " views, " + fmt(s.visitors) + " visitors";
+      tip.style.left = Math.min(Math.max(e.clientX - rect.left, 90), rect.width - 90) + "px";
+      tip.style.top = (e.clientY - rect.top) + "px";
+      tip.hidden = false;
+    });
+    box.querySelector("svg").addEventListener("mouseleave", function () { tip.hidden = true; });
+
+    $("day-table").innerHTML = "<tbody>" + series.slice().reverse().map(function (s) {
+      return "<tr><td>" + esc(longDay(s.day)) + '</td><td class="n">' + fmt(s.views) + ' views</td><td class="n">' + fmt(s.visitors) + " visitors</td></tr>";
+    }).join("") + "</tbody>";
+  }
+
+  function render(d) {
+    lastData = d;
+    var t = d.total;
+    $("dates").textContent = longDay(d.from) + " to " + longDay(d.to);
+    var follows = sumWhere(t.clicks, function (k) { return /-facebook$/.test(k); });
+    var forms = sumWhere(t.forms, function (k) { return /^form /.test(k); });
+    var signups = sumWhere(t.forms, function (k) { return /^email signup/.test(k); });
+    var qr = sumWhere(t.qr, function () { return true; });
+    var tiles = [
+      [t.views, "Page views", "every visit to a page"],
+      [t.visitors, "Visitors", "different browsers"],
+      [follows, "Facebook clicks", "Follow buttons and the footer icon"],
+      [forms, "Forms sent", "submissions through the website"],
+      [signups, "Email sign-ups", "form below the video plus the checkbox"],
+      [qr, "QR scans", "all printed codes"]
+    ];
+    $("tiles").innerHTML = tiles.map(function (x) {
+      return '<div class="adm-tile"><div class="n">' + fmt(x[0]) + '</div><div class="l">' + esc(x[1]) + '</div><div class="h">' + esc(x[2]) + "</div></div>";
+    }).join("");
+    chart(d.series);
+    $("t-sources").innerHTML = table(t.sources);
+    $("t-qr").innerHTML = table(t.qr, QR_NAMES, "No scans yet.");
+    $("t-clicks").innerHTML = table(t.clicks, CLICK_NAMES);
+    var formNames = {};
+    Object.keys(t.forms || {}).forEach(function (k) {
+      if (k === "email signup form") formNames[k] = "Email sign-up box under the video";
+      else if (k === "email signup checkbox") formNames[k] = "Email checkbox on the submission form";
+      else if (/^form /.test(k)) formNames[k] = "Submission: " + k.slice(5).replace(/^./, function (c) { return c.toUpperCase(); });
+    });
+    $("t-forms").innerHTML = table(t.forms, formNames, "No forms sent yet.");
+    $("t-devices").innerHTML = table(t.devices);
+    $("t-pages").innerHTML = table(t.pages, { "/": "Home page", "/thanks": "Thank-you page (after a form)" });
+  }
+
+  async function show() {
+    var code = getCode();
+    if (!code) return;
+    $("dash-err").textContent = "";
+    try {
+      render(await load(code));
+      loaded = true;
+      $("login").hidden = true; $("dash").hidden = false;
+    } catch (e) {
+      if (e.status === 401) { setCode(""); $("dash").hidden = true; $("login").hidden = false; $("login-err").textContent = e.message; }
+      else if (!loaded) { $("login-err").textContent = e.message; }
+      else { $("dash-err").textContent = e.message; }
+    }
+  }
+
+  $("login").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var code = $("code").value.trim();
+    $("login-err").textContent = "";
+    if (!code) { $("login-err").textContent = "Enter the passcode."; return; }
+    setCode(code);
+    markAdmin();
+    await show();
+    if ($("dash").hidden) $("code").select();
+  });
+  document.querySelectorAll(".adm-range button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      days = +b.getAttribute("data-days");
+      document.querySelectorAll(".adm-range button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      show();
+    });
+  });
+  $("refresh").addEventListener("click", show);
+  var lastData = null, resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (lastData) chart(lastData.series); }, 150);
+  });
+  $("logout").addEventListener("click", function () { setCode(""); location.reload(); });
+
+  if (getCode()) show(); else $("code").focus();
+})();
+</script>
+</body>
+</html>
