@@ -7,6 +7,8 @@
 
   var MAX_PHOTO_BYTES = 8 * 1024 * 1024;
   var PET = "Pet of the week";
+  // Photo of the week uses the everyday fields. The only difference is that it needs a photo.
+  var PHOTO_WEEK = "Photo of the week";
   // Christmas lights is seasonal. Taking its option out of the dropdown in index.html
   // switches it off, and nothing here needs to change.
   var LIGHTS = "Christmas lights";
@@ -73,6 +75,7 @@
     var isLights = type === LIGHTS;
     // Pet of the week and Christmas lights both ask for a first name, a town and a photo.
     var isPhotoType = isPet || isLights;
+    var needsPhoto = isPhotoType || type === PHOTO_WEEK;
     var hasType = type !== "";
     var groupName = isPet ? "pet" : (isLights ? "lights" : "general");
 
@@ -95,8 +98,8 @@
     emailInput.setAttribute("aria-describedby", isLights ? "f-email-help-lights f-email-err" : "f-email-help f-email-err");
 
     townOpt.hidden = isPhotoType;
-    photoOpt.textContent = isPhotoType ? "(required)" : "(optional)";
-    photo.required = isPhotoType;
+    photoOpt.textContent = needsPhoto ? "(required)" : "(optional)";
+    photo.required = needsPhoto;
 
     // Christmas lights does not offer the weekly email. The box is switched off as well
     // as hidden, so a tick left over from another type is not sent.
@@ -180,6 +183,7 @@
     var isPet = type === PET;
     var isLights = type === LIGHTS;
     var isPhotoType = isPet || isLights;
+    var needsPhoto = isPhotoType || type === PHOTO_WEEK;
     var email = emailInput.value.trim();
 
     if (!type) { fail(typeSelect, "f-type-err", "Pick what you're sending in."); return first; }
@@ -207,9 +211,9 @@
 
     var photoMsg = checkPhoto();
     if (photoMsg) fail(photo, "f-photo-err", photoMsg);
-    else if (isPhotoType && !(photo.files && photo.files[0])) {
-      var subject = isPet ? "your pet" : "your light display";
-      fail(photo, "f-photo-err", consent.checked ? "Add a photo of " + subject + "." : "Tick the box above, then add a photo of " + subject + ".");
+    else if (needsPhoto && !(photo.files && photo.files[0])) {
+      var subject = isPet ? "a photo of your pet" : (isLights ? "a photo of your light display" : "your photo");
+      fail(photo, "f-photo-err", consent.checked ? "Add " + subject + "." : "Tick the box above, then add " + subject + ".");
     }
 
     return first;
