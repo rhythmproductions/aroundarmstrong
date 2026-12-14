@@ -197,6 +197,11 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .form__photobox legend { font-size: 1.1rem; padding: 0 0.4rem; margin-left: -0.4rem; }
 .form__consent label { align-items: flex-start; line-height: 1.45; }
 .form__consent input { margin-top: 0.2rem; }
+/* Christmas lights: the tick box sits close under the address it goes with, and its
+   long label lines up at the top when it wraps */
+.form__pair { display: grid; gap: 0.6rem; }
+.form__row--top label { align-items: flex-start; line-height: 1.45; }
+.form__row--top input { margin-top: 0.2rem; }
 .form input[type="file"]:disabled { opacity: 0.5; cursor: not-allowed; }
 .form__count { text-align: right; }
 .form__error { margin: 0; font-size: 0.95rem; font-weight: 700; color: #9B2C1F; }

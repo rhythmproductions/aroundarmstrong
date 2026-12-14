@@ -74,7 +74,8 @@
       var type = f.querySelector('[name="type"]');
       send({ t: "f", x: "form " + ((type && type.value) || "unknown").toLowerCase().replace(/[^a-z0-9 -]/g, "") });
       var nl = f.querySelector('[name="newsletter"]');
-      if (nl && nl.checked) send({ t: "f", x: "email signup checkbox" });
+      // Disabled means the box is switched off for this type, so a leftover tick doesn't count.
+      if (nl && nl.checked && !nl.disabled) send({ t: "f", x: "email signup checkbox" });
     } else if (f.classList.contains("signup__form")) {
       send({ t: "f", x: "email signup form" });
     }

@@ -115,6 +115,8 @@
           <label for="f-type">What is it?</label>
           <select id="f-type" name="type" required aria-describedby="f-type-err">
             <option value="" disabled selected>Pick one</option>
+            <!-- Christmas lights is seasonal: photos are due Friday, December 18. To take it down, remove the option on the next line. -->
+            <option>Christmas lights</option>
             <option>Event</option>
             <option>Milestone</option>
             <option>Shout-out</option>
@@ -129,6 +131,9 @@
 
         <div class="form__body" id="form-body">
 
+          <!-- Christmas lights only -->
+          <p class="form__intro" data-for="lights">Send one photo of your light display by Friday, December 18.</p>
+
           <!-- Pet of the week only -->
           <fieldset class="form__group" data-for="pet">
             <legend class="visually-hidden">Pet of the week</legend>
@@ -142,7 +147,7 @@
 
           <!-- Shared by every type -->
           <div class="form__row">
-            <label for="f-name"><span data-label-general>Your name</span><span data-label-pet hidden>Your first name</span></label>
+            <label for="f-name"><span data-label-general>Your name</span><span data-label-first hidden>Your first name</span></label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="form__error" id="f-name-err" hidden></p>
           </div>
@@ -151,6 +156,7 @@
             <label for="f-email">Email</label>
             <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-help f-email-err">
             <p class="form__help" id="f-email-help" data-help-pet hidden>Not shown on air. So we can tell you which Monday your pet is on.</p>
+            <p class="form__help" id="f-email-help-lights" data-help-lights hidden>Not shown on air.</p>
             <p class="form__error" id="f-email-err" hidden></p>
           </div>
 
@@ -169,7 +175,23 @@
             <p class="form__error" id="f-town-err" hidden></p>
           </fieldset>
 
-          <!-- Every type except Pet of the week -->
+          <!-- Christmas lights only. The tag is filled in by form.js, and the address is only sent when the box under it is ticked. -->
+          <fieldset class="form__group" data-for="lights">
+            <legend class="visually-hidden">Christmas lights</legend>
+            <input type="hidden" name="tag" id="f-lights-tag" value="">
+            <div class="form__pair">
+              <div class="form__row">
+                <label for="f-lights-address">Address of the display <span class="form__opt">(optional)</span></label>
+                <input id="f-lights-address" name="lights_address" type="text" autocomplete="address-line1" aria-describedby="f-lights-address-err">
+                <p class="form__error" id="f-lights-address-err" hidden></p>
+              </div>
+              <div class="form__row form__row--check form__row--top">
+                <label><input id="f-lights-show" type="checkbox" name="lights_show_address" value="yes"> Yes, show my address so people can drive by and see the lights.</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Every type except Pet of the week and Christmas lights -->
           <fieldset class="form__group" data-for="general">
             <legend class="visually-hidden">Details</legend>
             <div class="form__row">
