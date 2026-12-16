@@ -10,10 +10,10 @@
   ],
   "spots": [
     { "segment": "Around Town", "price": "$95 plus GST", "linkId": "plink_1UnNIIJ0219upGtxiHFlqlEf", "url": "https://buy.stripe.com/5kQ28sdXygigchafv80sU08" },
-    { "segment": "Nonprofit Corner", "price": "$95 plus GST", "linkId": "plink_REPLACE", "url": "https://buy.stripe.com/REPLACE" },
-    { "segment": "Sports and Rec", "price": "$95 plus GST", "linkId": "plink_REPLACE", "url": "https://buy.stripe.com/REPLACE" },
-    { "segment": "Valley History", "price": "$95 plus GST", "linkId": "plink_REPLACE", "url": "https://buy.stripe.com/REPLACE" },
-    { "segment": "Safety Check", "price": "$95 plus GST", "linkId": "plink_REPLACE", "url": "https://buy.stripe.com/REPLACE" },
-    { "segment": "Photo of the Week", "price": "$50 plus GST", "linkId": "plink_REPLACE", "url": "https://buy.stripe.com/REPLACE" }
+    { "segment": "Nonprofit Corner", "price": "$95 plus GST", "linkId": "plink_1UnNQpJ0219upGtx29SgKb8R", "url": "https://buy.stripe.com/bJe28s4mYgig1Cw6YC0sU09" },
+    { "segment": "Sports and Rec", "price": "$95 plus GST", "linkId": "plink_1UnNbnJ0219upGtxzj6a2PQ8", "url": "https://buy.stripe.com/eVqfZi06Igig4OIaaO0sU0a" },
+    { "segment": "Valley History", "price": "$95 plus GST", "linkId": "plink_1UnNdSJ0219upGtxJUK9EWq0", "url": "https://buy.stripe.com/5kQdRa3iU2rq3KEaaO0sU0b" },
+    { "segment": "Safety Check", "price": "$95 plus GST", "linkId": "plink_1UnNekJ0219upGtxmZUTdmQl", "url": "https://buy.stripe.com/4gMdRa1aM3vudle2Im0sU0c" },
+    { "segment": "Photo of the Week", "price": "$50 plus GST", "linkId": "plink_1UnNfgJ0219upGtxJP8bVfw9", "url": "https://buy.stripe.com/9B6cN67za7LK1Cwgzc0sU0d" }
   ]
 }
