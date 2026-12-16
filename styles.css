@@ -235,6 +235,7 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .sponsor__video { margin: 0 0 1.5rem; }
 .sponsor__sub { font-size: clamp(1.4rem, 2.6vw, 1.7rem); margin: 2rem 0 0.5rem; }
 .sponsor__sub + p { margin-top: 0; }
+.sponsor__dates { margin: 0.25rem 0 1rem; padding-left: 1.4rem; font-size: 1.15rem; font-weight: 700; display: grid; gap: 0.2rem; }
 .sponsor__tally { font-size: 1.3rem; font-weight: 700; margin: 2.5rem 0 0.75rem; }
 .sponsor__spots { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
 .sponsor__tally + .sponsor__spots { margin-top: 0; }
