@@ -1,0 +1,18 @@
+{
+  "_how_to_fill_this_in": [
+    "FILL IN THE REAL VALUES BELOW. Each spot needs two things from its Stripe payment link.",
+    "linkId: the link's ID. It starts with plink_ and goes in place of plink_REPLACE.",
+    "url: the link's address. It starts with https://buy.stripe.com/ and goes in place of https://buy.stripe.com/REPLACE.",
+    "Any spot that still says REPLACE is left off the sponsor page, so the spots can be filled in one at a time.",
+    "Change only the text between the quotation marks. Keep every quotation mark, comma and bracket where it is.",
+    "Never put a Stripe key in this file. The key goes in Netlify, under Environment variables, as STRIPE_RESTRICTED_KEY."
+  ],
+  "spots": [
+    { "segment": "Around Town", "linkId": "plink_REPLACE", "url": "https://buy.stripe.com/REPLACE" },
+    { "segment": "Nonprofit Corner", "linkId": "plink_REPLACE", "url": "https://buy.stripe.com/REPLACE" },
+    { "segment": "Sports and Rec", "linkId": "plink_REPLACE", "url": "https://buy.stripe.com/REPLACE" },
+    { "segment": "Valley History", "linkId": "plink_REPLACE", "url": "https://buy.stripe.com/REPLACE" },
+    { "segment": "Safety Check", "linkId": "plink_REPLACE", "url": "https://buy.stripe.com/REPLACE" },
+    { "segment": "Segment 6 (name to come)", "linkId": "plink_REPLACE", "url": "https://buy.stripe.com/REPLACE" }
+  ]
+}

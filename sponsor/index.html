@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sponsor a segment | Around Armstrong</title>
+  <meta name="description" content="Sponsor a segment over the holidays. Three episodes for $100 plus GST.">
+  <link rel="canonical" href="https://aroundarmstrong.ca/sponsor/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="Sponsor a segment | Around Armstrong">
+  <meta property="og:description" content="Sponsor a segment over the holidays. Three episodes for $100 plus GST.">
+  <meta property="og:image" content="https://aroundarmstrong.ca/assets/og-image.png">
+  <meta property="og:url" content="https://aroundarmstrong.ca/sponsor/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="hero hero--short">
+  <div class="wrap">
+    <a class="lockup" href="/" aria-label="Around Armstrong home"><img src="/assets/lockup-cream.png" alt="Around Armstrong" width="1727" height="600"></a>
+  </div>
+</header>
+
+<main>
+  <section class="tip sponsor" id="sponsor">
+    <div class="wrap wrap--narrow">
+      <h1 class="page-title">Sponsor a segment over the holidays</h1>
+      <p class="sponsor__intro">Try a segment sponsorship for the next three episodes, December 21, December 28 and January 4, for $100 plus GST.</p>
+
+      <!-- ==================================================================
+           SPONSOR VIDEO GOES HERE.
+           This spot is empty and hidden for now, so visitors see nothing.
+           To add the video: put its embed code inside the div below, then
+           delete the word hidden from that div's opening tag.
+           ================================================================== -->
+      <div class="sponsor__video" id="sponsor-video" hidden></div>
+
+      <h2 class="sponsor__sub">What you get</h2>
+      <p>Your business presents one segment of the show. Your logo opens the segment and stays on screen the whole way through. During the week, the segment is posted again as its own short, with your logo on the title card.</p>
+
+      <h2 class="sponsor__sub">After the holidays</h2>
+      <p>If you like it, keep your segment in January at the founding rate of $185 a month plus GST when you book by January 31. If not, no hard feelings.</p>
+
+      <!-- The count and the list are filled in by /sponsor.js from sponsor-spots.json and Stripe. -->
+      <p class="sponsor__tally" id="spot-tally" aria-live="polite" hidden></p>
+      <ul class="sponsor__spots" id="spot-list"></ul>
+
+      <p class="sponsor__questions">Questions? Call or text <a href="tel:+12509382978">250-938-2978</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="social" aria-label="Social links">
+      <a class="social__icon social__icon--facebook" href="https://www.facebook.com/aroundarmstrong" target="_blank" rel="noopener" aria-label="Around Armstrong on Facebook" title="Facebook"></a>
+      <a class="social__icon social__icon--youtube" href="https://www.youtube.com/@aroundarmstrong" target="_blank" rel="noopener" aria-label="Episodes on YouTube" title="Episodes on YouTube"></a>
+      <a class="social__icon social__icon--instagram" href="https://www.instagram.com/aroundarmstrong" target="_blank" rel="noopener" aria-label="Around Armstrong on Instagram" title="Instagram"></a>
+      <a class="social__icon social__icon--tiktok" href="https://www.tiktok.com/@aroundarmstrong" target="_blank" rel="noopener" aria-label="Around Armstrong on TikTok" title="TikTok"></a>
+      <a class="social__icon social__icon--x" href="https://x.com/aroundarmstrong" target="_blank" rel="noopener" aria-label="Around Armstrong on X" title="X"></a>
+    </nav>
+    <p class="foot__line">Armstrong, BC. <a href="mailto:hello@aroundarmstrong.ca">hello@aroundarmstrong.ca</a></p>
+    <p class="foot__line foot__line--small">Produced by <a href="https://rhythmproductions.ca" target="_blank" rel="noopener">Rhythm Productions</a>. Please support <a href="https://www.facebook.com/p/Your-Country-News-100063523994968/" target="_blank" rel="noopener">Your Country News</a>.</p>
+    <p class="foot__line foot__line--small">Proudly made in Armstrong by your neighbour.</p>
+    <p class="foot__line foot__line--small"><a href="/sponsor/">Sponsor a segment</a></p>
+  </div>
+</footer>
+
+<script src="/sponsor.js" defer></script>
+<script src="/stats.js" defer></script>
+</body>
+</html>

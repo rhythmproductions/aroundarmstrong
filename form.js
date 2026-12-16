@@ -93,9 +93,9 @@
     form.querySelectorAll("[data-label-first]").forEach(function (el) { el.hidden = !isPhotoType; });
     form.querySelectorAll("[data-help-pet]").forEach(function (el) { el.hidden = !isPet; });
     form.querySelectorAll("[data-help-lights]").forEach(function (el) { el.hidden = !isLights; });
-    // Point the email field at the note for the type on screen, so a screen reader
-    // reads the Christmas lights note and not the Pet of the week one.
-    emailInput.setAttribute("aria-describedby", isLights ? "f-email-help-lights f-email-err" : "f-email-help f-email-err");
+    // Point the email field at the note that is on screen, if there is one. A screen
+    // reader reads a note the field points at even while that note is hidden.
+    emailInput.setAttribute("aria-describedby", (isPet ? "f-email-help " : (isLights ? "f-email-help-lights " : "")) + "f-email-err");
 
     townOpt.hidden = isPhotoType;
     photoOpt.textContent = needsPhoto ? "(required)" : "(optional)";
@@ -128,6 +128,8 @@
   // ---- consent and photo ----
   function updatePhotoLock() {
     photoLock.hidden = consent.checked || photoRow.hidden;
+    // Same as the email note: the photo field only points at the lock note while it shows.
+    photo.setAttribute("aria-describedby", "f-photo-help " + (photoLock.hidden ? "" : "f-photo-lock ") + "f-photo-err");
   }
 
   function onConsentChange() {

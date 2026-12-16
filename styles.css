@@ -1,6 +1,8 @@
 :root {
   --green: #1F5F3A;
   --green-deep: #174A2D;
+  --blue: #2B6199;
+  --blue-deep: #234F7D;
   --cream: #F2EAD3;
   --ink: #1A1A1A;
   --paper: #FFFFFF;
@@ -216,6 +218,55 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 /* thank-you page */
 .hero--short { padding: clamp(2rem, 5vw, 3.5rem) 0; }
 .thanks main { min-height: 50vh; }
+
+/* page title on the sponsor pages: same look as the section headings */
+.page-title {
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+}
+
+/* sponsor page */
+.sponsor__intro { font-size: 1.3rem; font-weight: 600; margin: 0 0 1.5rem; }
+.sponsor__video { margin: 0 0 1.5rem; }
+.sponsor__sub { font-size: clamp(1.4rem, 2.6vw, 1.7rem); margin: 2rem 0 0.5rem; }
+.sponsor__sub + p { margin-top: 0; }
+.sponsor__tally { font-size: 1.3rem; font-weight: 700; margin: 2.5rem 0 0.75rem; }
+.sponsor__spots { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.sponsor__tally + .sponsor__spots { margin-top: 0; }
+.sponsor__spots:empty { display: none; }
+.spot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.8rem 1rem;
+  background: var(--paper);
+  border: 2px solid rgba(31, 95, 58, 0.35);
+  border-radius: 8px;
+}
+.spot__name { font-size: 1.2rem; font-weight: 700; }
+.spot--taken { background: transparent; border-color: rgba(26, 26, 26, 0.15); }
+.spot--taken .spot__name { color: var(--mute); font-weight: 600; }
+.spot__taken { color: var(--mute); font-weight: 600; padding: 0.55em 0; }
+.sponsor__questions { margin: 2.5rem 0 0; font-size: 1.2rem; }
+.sponsor__questions a { white-space: nowrap; }
+@media (max-width: 520px) {
+  .spot .btn { flex: 1 1 100%; text-align: center; }
+}
+
+/* blue sponsor strip above the footer on the home page */
+.sponsor-strip { background: var(--blue); color: var(--cream); padding: clamp(1.5rem, 4vw, 2.25rem) 0; }
+.sponsor-strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+.sponsor-strip__text { margin: 0; font-size: 1.3rem; line-height: 1.35; }
+.sponsor-strip__text strong { font-weight: 700; }
+.sponsor-strip__btn { color: var(--blue-deep); white-space: nowrap; }
+.sponsor-strip__btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 
 /* footer */
 .foot { background: var(--green-deep); color: var(--cream); padding: 2.5rem 0; font-size: 1rem; }

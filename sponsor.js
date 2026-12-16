@@ -1,0 +1,106 @@
+// Sponsor page: shows which segment spots are still open.
+// Plain JavaScript, no build step.
+//
+// It asks /api/sponsor-availability, which checks each spot's Stripe payment link.
+// If that check fails, every spot is shown with its button and the count is hidden.
+// Stripe itself refuses a link that has already been paid, so a spot can't be sold twice.
+(function () {
+  var list = document.getElementById("spot-list");
+  var tally = document.getElementById("spot-tally");
+  if (!list || !tally || !window.fetch || !window.Promise) return;
+
+  var WAIT_MS = 9000;
+
+  function isHttps(text) {
+    return typeof text === "string" && /^https:\/\/\S+$/.test(text);
+  }
+
+  // Spots that are ready to show, straight from sponsor-spots.json. Anything still
+  // holding a REPLACE placeholder is left off.
+  function usable(file) {
+    var spots = Array.isArray(file) ? file : (file && Array.isArray(file.spots) ? file.spots : []);
+    return spots.filter(function (s) {
+      return s && typeof s.segment === "string" && s.segment.trim() &&
+        isHttps(s.url) && s.url.indexOf("REPLACE") === -1 &&
+        typeof s.linkId === "string" && s.linkId.indexOf("REPLACE") === -1;
+    });
+  }
+
+  // known is true when Stripe was reached, so "open" and "taken" can be trusted.
+  function render(spots, known) {
+    var shown = spots.filter(function (s) {
+      return s && typeof s.segment === "string" && s.segment.trim() && isHttps(s.url);
+    });
+
+    while (list.firstChild) list.removeChild(list.firstChild);
+    var open = 0;
+
+    shown.forEach(function (s) {
+      var isOpen = known ? s.open === true : true;
+      var item = document.createElement("li");
+      item.className = "spot" + (isOpen ? "" : " spot--taken");
+
+      var name = document.createElement("span");
+      name.className = "spot__name";
+      name.textContent = s.segment.trim();
+      item.appendChild(name);
+
+      if (isOpen) {
+        open += 1;
+        var link = document.createElement("a");
+        link.className = "btn btn--solid";
+        link.href = s.url;
+        link.textContent = "Sponsor this segment";
+        // Every button reads the same, so screen readers get the segment name too.
+        link.setAttribute("aria-label", "Sponsor this segment: " + s.segment.trim());
+        item.appendChild(link);
+      } else {
+        var taken = document.createElement("span");
+        taken.className = "spot__taken";
+        taken.textContent = "Taken";
+        item.appendChild(taken);
+      }
+      list.appendChild(item);
+    });
+
+    if (known && shown.length > 0) {
+      tally.textContent = open + " of " + shown.length + (shown.length === 1 ? " spot open" : " spots open");
+      tally.hidden = false;
+    } else {
+      tally.textContent = "";
+      tally.hidden = true;
+    }
+  }
+
+  function getJson(url) {
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("status " + res.status);
+      return res.json();
+    });
+  }
+
+  function withTimeLimit(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { reject(new Error("timed out")); }, ms);
+      promise.then(
+        function (value) { clearTimeout(timer); resolve(value); },
+        function (err) { clearTimeout(timer); reject(err); }
+      );
+    });
+  }
+
+  withTimeLimit(getJson("/api/sponsor-availability"), WAIT_MS)
+    .then(function (spots) {
+      if (!Array.isArray(spots)) throw new Error("unexpected answer");
+      render(spots, true);
+    })
+    .catch(function () {
+      // The check failed. Show every spot with its button and no count.
+      return getJson("/sponsor-spots.json").then(function (file) {
+        render(usable(file), false);
+      });
+    })
+    .catch(function () {
+      // Nothing could be loaded. The list stays empty and the phone number is still on the page.
+    });
+})();
