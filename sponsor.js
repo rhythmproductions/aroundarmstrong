@@ -102,15 +102,29 @@
     });
   }
 
-  withTimeLimit(getJson("/api/sponsor-availability"), WAIT_MS)
-    .then(function (spots) {
+  // The spots file is read every time, so an old saved answer from the check can be spotted.
+  var spotsFile = getJson("/sponsor-spots.json").then(usable, function () { return null; });
+
+  withTimeLimit(Promise.all([getJson("/api/sponsor-availability"), spotsFile]), WAIT_MS)
+    .then(function (both) {
+      var spots = both[0], ready = both[1];
       if (!Array.isArray(spots)) throw new Error("unexpected answer");
+      // If the check left out a spot that the file has ready, its answer is out of date
+      // (for example the key isn't set yet), so show every spot with its button instead.
+      if (ready) {
+        var named = {};
+        spots.forEach(function (s) { if (s && typeof s.url === "string") named[s.url] = true; });
+        for (var i = 0; i < ready.length; i += 1) {
+          if (!named[ready[i].url]) throw new Error("out of date");
+        }
+      }
       render(spots, true);
     })
     .catch(function () {
       // The check failed. Show every spot with its button and no count.
-      return getJson("/sponsor-spots.json").then(function (file) {
-        render(usable(file), false);
+      return spotsFile.then(function (ready) {
+        if (!ready) throw new Error("no spots file");
+        render(ready, false);
       });
     })
     .catch(function () {
