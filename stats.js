@@ -78,6 +78,8 @@
       if (nl && nl.checked && !nl.disabled) send({ t: "f", x: "email signup checkbox" });
     } else if (f.classList.contains("signup__form")) {
       send({ t: "f", x: "email signup form" });
+    } else if (f.id === "waitlist-form") {
+      send({ t: "f", x: "form sponsor wait list" });
     }
   });
 })();

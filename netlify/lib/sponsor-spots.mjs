@@ -12,7 +12,8 @@ function isHttpsAddress(text) {
 
 // Picks out the spots that are ready to show. sponsor-spots.json holds either an object
 // with a "spots" list or just the list. A spot that still has a REPLACE placeholder, or
-// that is missing its segment name, link ID or address, is left out.
+// that is missing its segment name, link ID or address, is left out. The price is only a
+// label for the page, so a spot without one is still shown.
 export function usableSpots(file) {
   const list = Array.isArray(file) ? file : file && Array.isArray(file.spots) ? file.spots : [];
   const ready = [];
@@ -24,7 +25,8 @@ export function usableSpots(file) {
     if (!segment || !linkId || !url) continue;
     if (linkId.includes("REPLACE") || url.includes("REPLACE")) continue;
     if (!LINK_ID.test(linkId) || !isHttpsAddress(url)) continue;
-    ready.push({ segment, linkId, url });
+    const price = typeof spot.price === "string" ? spot.price.trim().slice(0, 40) : "";
+    ready.push({ segment, linkId, url, price });
   }
   return ready;
 }

@@ -40,10 +40,23 @@
       var item = document.createElement("li");
       item.className = "spot" + (isOpen ? "" : " spot--taken");
 
+      var segment = s.segment.trim();
+      var price = typeof s.price === "string" ? s.price.trim() : "";
+
+      var info = document.createElement("span");
+      info.className = "spot__info";
       var name = document.createElement("span");
       name.className = "spot__name";
-      name.textContent = s.segment.trim();
-      item.appendChild(name);
+      name.textContent = segment;
+      info.appendChild(name);
+      // The price is only shown while the spot can still be bought.
+      if (isOpen && price) {
+        var cost = document.createElement("span");
+        cost.className = "spot__price";
+        cost.textContent = price;
+        info.appendChild(cost);
+      }
+      item.appendChild(info);
 
       if (isOpen) {
         open += 1;
@@ -51,8 +64,8 @@
         link.className = "btn btn--solid";
         link.href = s.url;
         link.textContent = "Sponsor this segment";
-        // Every button reads the same, so screen readers get the segment name too.
-        link.setAttribute("aria-label", "Sponsor this segment: " + s.segment.trim());
+        // Every button reads the same, so screen readers get the segment name and price too.
+        link.setAttribute("aria-label", "Sponsor this segment: " + segment + (price ? ", " + price : ""));
         item.appendChild(link);
       } else {
         var taken = document.createElement("span");

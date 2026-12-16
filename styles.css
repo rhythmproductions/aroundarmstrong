@@ -250,10 +250,19 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
   border: 2px solid rgba(31, 95, 58, 0.35);
   border-radius: 8px;
 }
+.spot__info { display: grid; gap: 0.1rem; }
 .spot__name { font-size: 1.2rem; font-weight: 700; }
+.spot__price { font-size: 1rem; font-weight: 600; color: var(--mute); }
 .spot--taken { background: transparent; border-color: rgba(26, 26, 26, 0.15); }
 .spot--taken .spot__name { color: var(--mute); font-weight: 600; }
 .spot__taken { color: var(--mute); font-weight: 600; padding: 0.55em 0; }
+/* wait list under the spots */
+.waitlist { margin-top: 2.5rem; padding-top: 2rem; border-top: 2px solid rgba(31, 95, 58, 0.25); }
+.waitlist__text { margin: 0; font-size: 1.2rem; }
+.waitlist .form { margin-top: 1.5rem; }
+.waitlist .form textarea { min-height: 6rem; }
+/* a button element doesn't pick up the page font by itself, so this one is told to match the buttons above it */
+.waitlist .btn { font-family: inherit; line-height: inherit; cursor: pointer; }
 .sponsor__questions { margin: 2.5rem 0 0; font-size: 1.2rem; }
 .sponsor__questions a { white-space: nowrap; }
 @media (max-width: 520px) {

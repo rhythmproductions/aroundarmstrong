@@ -46,7 +46,9 @@ async function checkSpot(spot, key) {
     throw new Error("Stripe answered " + res.status + (code ? " (" + code + ")" : "") + ' for "' + spot.segment + '"');
   }
   const link = await res.json();
-  return { segment: spot.segment, url: spot.url, open: isOpen(link) };
+  const answer = { segment: spot.segment, url: spot.url, open: isOpen(link) };
+  if (spot.price) answer.price = spot.price;
+  return answer;
 }
 
 export default async (req) => {

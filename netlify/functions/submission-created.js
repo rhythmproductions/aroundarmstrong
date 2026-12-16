@@ -4,10 +4,19 @@
 
 exports.handler = async (event) => {
   let data = {};
+  let formName = "";
   try {
-    data = JSON.parse(event.body).payload.data || {};
+    const payload = JSON.parse(event.body).payload;
+    data = payload.data || {};
+    formName = payload.form_name || "";
   } catch (err) {
     return { statusCode: 400, body: "Bad payload" };
+  }
+
+  // Only the submission form has the consent box and the weekly email tick. Other forms,
+  // like the sponsor wait list, have neither, so there is nothing to do for them here.
+  if (formName && formName !== "submissions") {
+    return { statusCode: 200, body: "Not the submission form, skipped" };
   }
 
   // The form won't send without the consent box ticked. If something arrives without it
