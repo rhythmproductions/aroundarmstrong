@@ -6,10 +6,12 @@
     "Any spot that still says REPLACE is left off the sponsor page, so the spots can be filled in one at a time.",
     "price: the words shown beside the spot on the page. It is only a label. The amount charged is whatever the Stripe link is set to, so keep the two the same.",
     "Change only the text between the quotation marks. Keep every quotation mark, comma and bracket where it is.",
+    "sponsor: once a spot is sold, add the sponsor's name, its logo file (saved in assets/sponsors/) and its website address. The logo then shows on the sponsor page and in the thank-you strip on the home page. Leave website empty if there isn't one.",
     "Never put a Stripe key in this file. The key goes in Netlify, under Environment variables, as STRIPE_RESTRICTED_KEY."
   ],
   "spots": [
-    { "segment": "Around Town", "price": "$95 plus GST", "linkId": "plink_1UnNIIJ0219upGtxiHFlqlEf", "url": "https://buy.stripe.com/5kQ28sdXygigchafv80sU08" },
+    { "segment": "Around Town", "price": "$95 plus GST", "linkId": "plink_1UnNIIJ0219upGtxiHFlqlEf", "url": "https://buy.stripe.com/5kQ28sdXygigchafv80sU08",
+      "sponsor": { "name": "Monashee Outdoors", "logo": "/assets/sponsors/monashee-outdoors.svg", "website": "" } },
     { "segment": "Nonprofit Corner", "price": "$95 plus GST", "linkId": "plink_1UnNQpJ0219upGtx29SgKb8R", "url": "https://buy.stripe.com/bJe28s4mYgig1Cw6YC0sU09" },
     { "segment": "Sports and Rec", "price": "$95 plus GST", "linkId": "plink_1UnNbnJ0219upGtxzj6a2PQ8", "url": "https://buy.stripe.com/eVqfZi06Igig4OIaaO0sU0a" },
     { "segment": "Valley History", "price": "$95 plus GST", "linkId": "plink_1UnNdSJ0219upGtxJUK9EWq0", "url": "https://buy.stripe.com/5kQdRa3iU2rq3KEaaO0sU0b" },

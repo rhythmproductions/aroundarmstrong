@@ -27,7 +27,13 @@
   }
 
   // known is true when Stripe was reached, so "open" and "taken" can be trusted.
-  function render(spots, known) {
+  function render(spots, known, file) {
+    // Sponsor details come from the spots file, matched by each spot's payment address.
+    var sponsors = {};
+    (file || []).forEach(function (f) {
+      var sp = window.AASponsor ? window.AASponsor.sponsorOf(f) : null;
+      if (sp && typeof f.url === "string") sponsors[f.url] = sp;
+    });
     var shown = spots.filter(function (s) {
       return s && typeof s.segment === "string" && s.segment.trim() && isHttps(s.url);
     });
@@ -36,7 +42,9 @@
     var open = 0;
 
     shown.forEach(function (s) {
-      var isOpen = known ? s.open === true : true;
+      var sponsor = sponsors[s.url] || null;
+      // Without a live answer from Stripe, a spot with a sponsor in the file counts as taken.
+      var isOpen = known ? s.open === true : !sponsor;
       var item = document.createElement("li");
       item.className = "spot" + (isOpen ? "" : " spot--taken");
 
@@ -67,6 +75,16 @@
         // Every button reads the same, so screen readers get the segment name and price too.
         link.setAttribute("aria-label", "Sponsor this segment: " + segment + (price ? ", " + price : ""));
         item.appendChild(link);
+      } else if (sponsor) {
+        item.className += " spot--sponsored";
+        var by = document.createElement("span");
+        by.className = "spot__by";
+        var label = document.createElement("span");
+        label.className = "spot__by-label";
+        label.textContent = "Sponsored by";
+        by.appendChild(label);
+        by.appendChild(window.AASponsor.logoBox(sponsor));
+        item.appendChild(by);
       } else {
         var taken = document.createElement("span");
         taken.className = "spot__taken";
@@ -118,13 +136,13 @@
           if (!named[ready[i].url]) throw new Error("out of date");
         }
       }
-      render(spots, true);
+      render(spots, true, ready);
     })
     .catch(function () {
       // The check failed. Show every spot with its button and no count.
       return spotsFile.then(function (ready) {
         if (!ready) throw new Error("no spots file");
-        render(ready, false);
+        render(ready, false, ready);
       });
     })
     .catch(function () {

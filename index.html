@@ -51,6 +51,12 @@
         <p class="follow__note">Follow the page so you don't miss an episode, plus daily weather and event updates.</p>
       </div>
 
+      <!-- Sponsor logos. Filled in from sponsor-spots.json by home-sponsors.js; hidden until a spot has a sponsor. -->
+      <div class="sponsor-thanks" id="sponsor-thanks" hidden>
+        <h3>Thank you to these amazing local businesses for sponsoring a segment.</h3>
+        <ul class="sponsor-cards" id="sponsor-cards"></ul>
+      </div>
+
       <div class="signup">
         <h3>Get the show in your inbox</h3>
         <p>Every Monday: the new episode, plus what's on around Armstrong and Spallumcheen that week.</p>
@@ -285,6 +291,8 @@
 </footer>
 
 <script src="/form.js" defer></script>
+<script src="/sponsor-logo.js" defer></script>
+<script src="/home-sponsors.js" defer></script>
 <script src="/stats.js" defer></script>
 </body>
 </html>
