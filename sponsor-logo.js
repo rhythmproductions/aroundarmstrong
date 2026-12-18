@@ -8,7 +8,9 @@
     var name = typeof s.name === "string" ? s.name.trim() : "";
     var logo = typeof s.logo === "string" ? s.logo.trim() : "";
     var website = typeof s.website === "string" ? s.website.trim() : "";
-    if (!name || !/^\/assets\/sponsors\/[A-Za-z0-9._-]+\.(svg|png|jpg|jpeg|webp)$/i.test(logo)) return null;
+    if (!name) return null;
+    // Until the logo comes in, the sponsor's name shows in its place.
+    if (!/^\/assets\/sponsors\/[A-Za-z0-9._-]+\.(svg|png|jpg|jpeg|webp)$/i.test(logo)) logo = "";
     if (!/^https:\/\/\S+$/.test(website)) website = "";
     return { name: name.slice(0, 80), logo: logo, website: website };
   }
@@ -23,11 +25,18 @@
       box.rel = "noopener";
       box.setAttribute("aria-label", sponsor.name + " (opens their website)");
     }
-    var img = document.createElement("img");
-    img.src = sponsor.logo;
-    img.alt = sponsor.name;
-    img.loading = "lazy";
-    box.appendChild(img);
+    if (sponsor.logo) {
+      var img = document.createElement("img");
+      img.src = sponsor.logo;
+      img.alt = sponsor.name;
+      img.loading = "lazy";
+      box.appendChild(img);
+    } else {
+      var text = document.createElement("span");
+      text.className = "sponsor-logo__name";
+      text.textContent = sponsor.name;
+      box.appendChild(text);
+    }
     return box;
   }
 
