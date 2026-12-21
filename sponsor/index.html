@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Help shape sponsorship | Around Armstrong</title>
-  <meta name="description" content="Local business? Help me test sponsorship over the holidays. Three episodes, $95 plus GST.">
+  <title>Sponsor a segment | Around Armstrong</title>
+  <meta name="description" content="Sponsor a segment on Around Armstrong. Join the wait list for January and I'll send you the details first.">
   <link rel="canonical" href="https://aroundarmstrong.ca/sponsor/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <meta property="og:title" content="Help shape sponsorship | Around Armstrong">
-  <meta property="og:description" content="Local business? Help me test sponsorship over the holidays. Three episodes, $95 plus GST.">
+  <meta property="og:title" content="Sponsor a segment | Around Armstrong">
+  <meta property="og:description" content="Sponsor a segment on Around Armstrong. Join the wait list for January and I'll send you the details first.">
   <meta property="og:image" content="https://aroundarmstrong.ca/assets/og-image.png">
   <meta property="og:url" content="https://aroundarmstrong.ca/sponsor/">
   <meta property="og:type" content="website">
@@ -31,30 +31,22 @@
 <main>
   <section class="tip sponsor" id="sponsor">
     <div class="wrap wrap--narrow">
-      <h1 class="page-title">Help shape sponsorship on Around Armstrong</h1>
-      <p class="sponsor__intro">I'm still figuring out what sponsorship looks like for the show, and I'd love your help. Over the holidays, I'm running a trial with six local businesses.</p>
+      <h1 class="page-title">Sponsor a segment on Around Armstrong</h1>
+      <p class="sponsor__intro">Around Armstrong is the weekly show about what's going on around Armstrong and Spallumcheen, and local businesses help keep it free for the community. Spots for January are opening soon. Join the wait list below and I'll send you the details first.</p>
 
       <!-- Sponsor video (YouTube tLNG2G-ttJs). To swap it, change the video ID in the address below. -->
       <div class="sponsor__video video" id="sponsor-video">
         <iframe src="https://www.youtube-nocookie.com/embed/tLNG2G-ttJs?rel=0" title="How sponsoring Around Armstrong works" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
 
-      <h2 class="sponsor__sub">The offer</h2>
-      <p>For $95 plus GST, your business sponsors a segment for three episodes:</p>
-      <ul class="sponsor__dates">
-        <li>December 21</li>
-        <li>December 28</li>
-        <li>January 4</li>
-      </ul>
-      <p>Your logo is on screen for the whole segment, and the segment is posted again as its own short during the week.</p>
-      <p>There's one shorter segment available, and that is Photo of the Week.</p>
+      <h2 class="sponsor__sub">What a sponsor gets</h2>
+      <p>Your business sponsors one segment of the show. Your logo is on screen for the whole segment, and the segment is posted again as its own short during the week. Photo of the Week is a shorter spot, for a smaller budget.</p>
+      <p>You also get a report on how your segment is doing, and I'll work with you to make sure being part of the show is worth it for your business.</p>
 
-      <h2 class="sponsor__sub">What I ask in return</h2>
-      <p>Afterward, I'll send you a report on how your segment did, and I'd love your honest feedback. Is it worth putting some of your advertising budget toward this?</p>
+      <h2 class="sponsor__sub">How it works</h2>
+      <p>You're billed monthly, with no contract, and you can end any time. Your segment stays yours as long as you keep sponsoring it. The first businesses to sponsor a segment get a founding rate that lasts through 2027.</p>
 
-      <h2 class="sponsor__sub">Going forward</h2>
-      <p>If it is, I'd like to work with you to make sure you're seeing real value from being part of the show and in front of this audience. You keep a founding rate of $185 a month plus GST, month to month, with no contract, and you can end any time. Your founding rate lasts through 2027 as long as you continue to sponsor your segment. Otherwise, we can let it go to those on the wait list.</p>
-
+      <h2 class="sponsor__sub">This month's sponsors</h2>
       <!-- The count and the list are filled in by /sponsor.js from sponsor-spots.json and Stripe. -->
       <p class="sponsor__tally" id="spot-tally" aria-live="polite" hidden></p>
       <ul class="sponsor__spots" id="spot-list"></ul>
@@ -62,7 +54,7 @@
       <!-- Wait list. Entries go to Netlify Forms under the name sponsor-waitlist. The segment
            names in the pulldown are typed here by hand, so keep them the same as sponsor-spots.json. -->
       <div class="waitlist" id="wait-list">
-        <p class="waitlist__text">Is your desired segment not open, or is now not the right time? Join the wait list! Enter your email address and desired segment here and I'll let you know when a spot opens up.</p>
+        <p class="waitlist__text">Want a segment in January? Join the wait list. Enter your email address and the segment you'd like, and I'll send you the details and pricing as soon as spots open.</p>
         <form class="form" id="waitlist-form" name="sponsor-waitlist" method="POST" action="/sponsor/waitlist-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="sponsor-waitlist">
           <p class="form__hp" aria-hidden="true">
