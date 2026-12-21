@@ -30,9 +30,12 @@
   function render(spots, known, file) {
     // Sponsor details come from the spots file, matched by each spot's payment address.
     var sponsors = {};
+    // A spot marked closed in the file isn't for sale right now; it shows its message instead.
+    var closed = {};
     (file || []).forEach(function (f) {
       var sp = window.AASponsor ? window.AASponsor.sponsorOf(f) : null;
       if (sp && typeof f.url === "string") sponsors[f.url] = sp;
+      if (typeof f.closed === "string" && f.closed.trim() && typeof f.url === "string") closed[f.url] = f.closed.trim().slice(0, 200);
     });
     var shown = spots.filter(function (s) {
       return s && typeof s.segment === "string" && s.segment.trim() && isHttps(s.url);
@@ -44,7 +47,8 @@
     shown.forEach(function (s) {
       var sponsor = sponsors[s.url] || null;
       // Without a live answer from Stripe, a spot with a sponsor in the file counts as taken.
-      var isOpen = known ? s.open === true : !sponsor;
+      var closedNote = sponsor ? "" : (closed[s.url] || "");
+      var isOpen = !closedNote && (known ? s.open === true : !sponsor);
       var item = document.createElement("li");
       item.className = "spot" + (isOpen ? "" : " spot--taken");
 
@@ -75,6 +79,13 @@
         // Every button reads the same, so screen readers get the segment name and price too.
         link.setAttribute("aria-label", "Sponsor this segment: " + segment + (price ? ", " + price : ""));
         item.appendChild(link);
+      } else if (closedNote) {
+        item.className += " spot--closed";
+        var note = document.createElement("a");
+        note.className = "spot__closed";
+        note.href = "#wait-list";
+        note.textContent = closedNote;
+        item.appendChild(note);
       } else if (sponsor) {
         item.className += " spot--sponsored";
         var by = document.createElement("span");
@@ -94,7 +105,7 @@
       list.appendChild(item);
     });
 
-    if (known && shown.length > 0) {
+    if (known && open > 0) {
       tally.textContent = open + " of " + shown.length + (shown.length === 1 ? " spot open" : " spots open");
       tally.hidden = false;
     } else {

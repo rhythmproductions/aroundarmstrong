@@ -274,6 +274,8 @@ a.sponsor-logo:focus-visible { outline: 3px solid var(--green-deep); outline-off
 .sponsor-card__segment { font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.95rem; color: var(--cream); text-align: center; }
 .sponsor-card .sponsor-logo { height: 110px; }
 @media (max-width: 520px) { .sponsor-cards { grid-template-columns: repeat(2, 1fr); } .sponsor-card .sponsor-logo { height: 90px; } }
+.spot--closed { background: transparent; border-color: rgba(26, 26, 26, 0.15); }
+.spot__closed { color: var(--green-deep); font-weight: 600; text-decoration: underline; flex: 1 1 100%; }
 .spot__taken { color: var(--mute); font-weight: 600; padding: 0.55em 0; }
 /* wait list under the spots */
 .waitlist { margin-top: 2.5rem; padding-top: 2rem; border-top: 2px solid rgba(31, 95, 58, 0.25); }
